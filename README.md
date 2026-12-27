@@ -163,9 +163,12 @@ cargo test --workspace --locked   # no network, no credentials
 
 ## Disclaimer
 
-This is an independent project. It is not affiliated with or endorsed by any broker or exchange named
-here, and their names belong to their owners. It is a software library, not investment advice. You are
-responsible for your keys, your orders and each venue's API terms.
+Quantus Connector is an independent software library. All product names, trademarks, and registered
+trademarks are the property of their respective owners. This project is not affiliated with,
+sponsored by, or endorsed by any broker, exchange, or trademark owner named here.
+
+This library does not provide investment advice. You are responsible for your keys, your orders,
+and each venue's API terms.
 
 ## License
 
