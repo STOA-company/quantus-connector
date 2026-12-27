@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["qb-types", "qb-http-client", "quantus-connector"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+let_underscore_drop = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+as_conversions = "deny"
+cast_possible_truncation = "deny"
+cast_sign_loss = "deny"
+cast_precision_loss = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+let_underscore_future = "deny"
+large_futures = "deny"
+wildcard_enum_match_arm = "deny"
+match_wildcard_for_single_variants = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+too_many_lines = "deny"
+exit = "deny"
+mem_forget = "deny"
+string_slice = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"

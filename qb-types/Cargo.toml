@@ -1,0 +1,14 @@
+[package]
+name = "qb-types"
+version = "0.1.0"
+description = "Money, time and secret value types for quantus-connector"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+rust_decimal = { version = "=1.43.0", default-features = false, features = ["std"] }
+time = { version = "=0.3.55", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

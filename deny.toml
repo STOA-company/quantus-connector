@@ -1,0 +1,42 @@
+[bans]
+multiple-versions = "warn"
+deny = [{ name = "openssl" }, { name = "openssl-sys" }]
+
+[advisories]
+ignore = []
+
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause"]
+exceptions = [
+    { allow = ["Unicode-3.0"], name = "unicode-ident", version = "=1.0.27" },
+    { allow = ["Unicode-3.0"], name = "icu_collections", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "icu_locale_core", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "icu_normalizer", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "icu_normalizer_data", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "icu_properties", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "icu_properties_data", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "icu_provider", version = "=2.4.0" },
+    { allow = ["Unicode-3.0"], name = "litemap", version = "=0.8.3" },
+    { allow = ["Unicode-3.0"], name = "potential_utf", version = "=0.1.6" },
+    { allow = ["ISC"], name = "ring", version = "=0.17.14" },
+    { allow = ["ISC"], name = "rustls-webpki", version = "=0.103.17" },
+    { allow = ["Unicode-3.0"], name = "tinystr", version = "=0.8.5" },
+    { allow = ["ISC"], name = "untrusted", version = "=0.9.0" },
+    { allow = ["Unicode-3.0"], name = "writeable", version = "=0.6.4" },
+    { allow = ["Unicode-3.0"], name = "yoke", version = "=0.8.4" },
+    { allow = ["Unicode-3.0"], name = "yoke-derive", version = "=0.8.4" },
+    { allow = ["Unicode-3.0"], name = "zerofrom", version = "=0.1.8" },
+    { allow = ["Unicode-3.0"], name = "zerofrom-derive", version = "=0.1.8" },
+    { allow = ["Unicode-3.0"], name = "zerotrie", version = "=0.2.5" },
+    { allow = ["Unicode-3.0"], name = "zerovec", version = "=0.11.9" },
+    { allow = ["Unicode-3.0"], name = "zerovec-derive", version = "=0.11.7" },
+]
+
+[licenses.private]
+ignore = false
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

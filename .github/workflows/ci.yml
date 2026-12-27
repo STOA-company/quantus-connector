@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  ALLOW_REAL_ORDERS: "false"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Gitleaks
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+            -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz' | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks dir "$GITHUB_WORKSPACE" --redact=100 --no-banner
+      - name: Install the pinned toolchain
+        run: |
+          bin="${CARGO_HOME:-$HOME/.cargo}/bin"
+          if [ -x "$bin/rustup" ]; then
+            export PATH="$bin:$PATH"
+            echo "$bin" >> "$GITHUB_PATH"
+          fi
+          echo "CARGO_TARGET_DIR=$RUNNER_TEMP/connector-target" >> "$GITHUB_ENV"
+          channel="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
+          rustup toolchain install "$channel" --profile minimal --component rustfmt,clippy
+      - name: fmt
+        run: cargo fmt --all --check
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: test
+        run: cargo test --workspace --locked
+      - name: example
+        run: cargo run --locked -p quantus-connector --example readonly_compile_safety
+      - name: Check dependencies
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        run: |
+          cargo install cargo-deny --version 0.21.0 --locked --root "$RUNNER_TEMP/cargo-deny"
+          "$RUNNER_TEMP/cargo-deny/bin/cargo-deny" --locked check

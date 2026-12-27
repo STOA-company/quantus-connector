@@ -1,0 +1,29 @@
+[package]
+name = "quantus-connector"
+version = "0.1.0"
+description = "Read-only by default connector for Korean brokers and global crypto exchanges"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+base64 = "=0.22.1"
+hex = "=0.4.3"
+hmac = "=0.12.1"
+k256 = { version = "=0.14.0", default-features = false, features = ["ecdsa", "std"] }
+qb-http-client = { path = "../qb-http-client" }
+qb-types = { path = "../qb-types" }
+rust_decimal = { version = "=1.43.0", default-features = false, features = ["std"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.157"
+sha2 = "=0.10.9"
+sha3 = { version = "=0.10.9", default-features = false, features = ["std"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["sync", "time"] }
+
+[dev-dependencies]
+serde_json = { version = "=1.0.157", features = ["raw_value"] }
+time = { version = "=0.3.55", default-features = false, features = ["std"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "net", "time"] }
+
+[lints]
+workspace = true

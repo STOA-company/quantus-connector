@@ -1,0 +1,24 @@
+[package]
+name = "qb-http-client"
+version = "0.1.0"
+description = "HTTP clients for quantus-connector: bounded read retries, no order retries"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+hyper = { version = "=1.12.0", default-features = false, features = ["client", "http1"] }
+hyper-util = { version = "=0.1.21", default-features = false, features = ["client-legacy", "http1", "tokio"] }
+hyper-rustls = { version = "=0.27.10", default-features = false, features = ["native-tokio", "http1", "ring", "tls12"] }
+qb-types = { path = "../qb-types" }
+reqwest = { version = "=0.12.28", default-features = false, features = ["rustls-tls-native-roots", "stream"] }
+
+[dev-dependencies]
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "net", "time"] }
+
+[[example]]
+name = "proxy_probe"
+path = "tests/fixtures/proxy_probe.rs"
+
+[lints]
+workspace = true

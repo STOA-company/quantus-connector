@@ -1,0 +1,36 @@
+//! Hyperliquid integration tests: `/info` reads, planner, signing, nonce pool, custody ban, and the
+//! fail-closed order, cancel, and reconciliation paths against a loopback mock exchange.
+mod audit_gate_tests;
+mod audit_plan_nonce_tests;
+mod audit_reconcile_tests;
+mod audit_reply_tests;
+mod budget_tests;
+mod builder_terminal_tests;
+mod cancel_full_remaining_tests;
+mod catalog_tests;
+mod dispatch_tests;
+mod edge_tests;
+mod evidence_age_tests;
+mod evidence_read_tests;
+mod exposure_bypass_tests;
+mod exposure_fill_tests;
+mod exposure_harness;
+mod exposure_reversal_tests;
+mod hl_terminal_mcp_order_tests;
+mod hl_terminal_mcp_tests;
+mod margin_mode_tests;
+mod mock_server;
+mod order_e2e_tests;
+mod order_gate_tests;
+mod parse_tests;
+mod plan_submit_tests;
+mod plan_tests;
+mod read_guard_tests;
+mod read_tests;
+mod reconcile_edge_tests;
+mod reconcile_tests;
+mod signing_tests;
+mod sub_builder_tests;
+mod support;
+mod test_ledger;
+mod test_ledger_cancel;

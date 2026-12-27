@@ -1,0 +1,69 @@
+//! Read-only Bithumb order reconciliation via `GET /v1/order` (full detail w/ `trades[]`).
+use qb_types::{
+    time::{Clock, Deadline},
+    Observed,
+};
+
+use crate::{
+    adapters::{
+        bithumb::read::BithumbReadClient,
+        krw_common::{
+            env::validate_krw_read_scope,
+            order::KrwReconcileTarget,
+            reconcile_eval::{evaluate_krw_reconcile, load_and_build_lookup},
+            KrwObserved, KrwScope, KrwVenue,
+        },
+    },
+    core::ConnectorError,
+    order::OrderLedgerPort,
+    reconcile::ReconcileSnapshot,
+};
+
+const BITHUMB_OPEN: &[&str] = &["wait", "watch"];
+const BITHUMB_FILLED: &[&str] = &["done"];
+const BITHUMB_CANCELLED: &[&str] = &["cancel"];
+
+pub(crate) async fn reconcile_bithumb_order<L, C>(
+    client: &BithumbReadClient,
+    scope: &KrwScope,
+    target: &KrwReconcileTarget,
+    ledger: &L,
+    clock: &C,
+    deadline: Deadline,
+) -> Result<Observed<ReconcileSnapshot>, ConnectorError>
+where
+    L: OrderLedgerPort + ?Sized,
+    C: Clock + ?Sized,
+{
+    validate_krw_read_scope(KrwVenue::Bithumb, scope)?;
+    let (record, lookup) = match load_and_build_lookup(ledger, scope, target).await {
+        Ok(pair) => pair,
+        Err(reason) => return Ok(Observed::Unknown { reason }),
+    };
+    let snap = match client.fetch_order(scope, &lookup, clock, deadline).await? {
+        KrwObserved::Known(order) => order,
+        KrwObserved::Unknown { error } => {
+            return Ok(Observed::Unknown {
+                reason: error.reason,
+            });
+        }
+    };
+    let evaluated = evaluate_krw_reconcile(
+        &scope.account_ref,
+        &record,
+        &snap,
+        BITHUMB_CANCELLED,
+        BITHUMB_FILLED,
+        BITHUMB_OPEN,
+    );
+    let snapshot = match evaluated {
+        Observed::Known(s) => s,
+        Observed::Unknown { reason } => return Ok(Observed::Unknown { reason }),
+    };
+    if let Err(err) = ledger.save_reconcile(&target.intent_key, &snapshot).await {
+        return Ok(Observed::Unknown {
+            reason: format!("reconcile_ledger_save_failed:{}", err.reason),
+        });
+    }
+    Ok(Observed::Known(snapshot))
+}
